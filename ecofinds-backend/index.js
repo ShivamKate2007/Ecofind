@@ -14,13 +14,31 @@ app.use(express.json());
 // 3. Create MySQL connection pool
 const dbPool = mysql.createPool({
     host: process.env.DB_HOST,
+    port: process.env.DB_PORT || 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    acquireTimeout: 60000,
+    timeout: 60000,
+    reconnect: true
 }).promise();
+//TEst Database Connection
+const testConnection = async () => {
+    try {
+        console.log('Testing database connection...');
+        console.log(`Connecting to: ${process.env.DB_HOST}:${process.env.DB_PORT}`);
+        const connection = await dbPool.getConnection();
+        console.log('✅ Database connected successfully');
+        connection.release();
+    } catch (error) {
+        console.error('❌ Database connection failed:', error.message);
+    }
+};
+
+testConnection();
 
 // --- Middleware for Authentication ---
 const authenticateToken = (req, res, next) => {
