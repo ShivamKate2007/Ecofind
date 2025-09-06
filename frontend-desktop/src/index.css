@@ -1,0 +1,19 @@
+/* Define the color palette for the entire application */
+:root {
+  --bg-color: #FFFFFF;
+  --primary-green: #2a9d8f;
+  --accent-pink: #e76f51; /* A coral-pink that complements green well */
+  --text-dark: #264653;
+  --text-light: #ffffff;
+}
+
+/* Reset default browser styles */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+

@@ -1,0 +1,69 @@
+.homepage-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem; /* Adjusted padding for mobile */
+}
+
+.filter-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.filter-button {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--primary-green);
+  background-color: white;
+  color: var(--primary-green);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.filter-button:hover {
+  background-color: var(--primary-green);
+  color: white;
+}
+
+
+.product-grid {
+  display: grid;
+  /* Start with a desktop-first approach: 4 columns */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+}
+
+/* --- Responsive Styles for Homepage --- */
+@media (max-width: 768px) {
+  .homepage-container {
+    padding: 0 0.5rem; /* Reduce padding on smaller screens */
+  }
+
+  .filter-controls {
+    flex-direction: column; /* Stack controls vertically */
+    align-items: stretch; /* Make them full width */
+  }
+
+  /* On tablets, show 2 columns */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* On phones, show 1 column for easier scrolling */
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

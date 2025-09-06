@@ -1,0 +1,173 @@
+.app-container {
+  text-align: center;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative; 
+  z-index: 101; 
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-green);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-links a {
+  color: var(--text-dark);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent-pink);
+}
+
+.nav-cart-link {
+  font-weight: 600 !important;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+}
+
+.nav-button {
+  background-color: var(--accent-pink);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.nav-button:hover {
+  background-color: #d63384;
+}
+
+.page-content {
+  padding: 2rem;
+  transition: filter 0.3s ease-in-out;
+}
+
+.page-content.blurred {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* --- Mobile Responsive Styles --- */
+
+.hamburger-icon {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.hamburger-icon div {
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-dark);
+  border-radius: 5px;
+}
+
+.mobile-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background-color: #fff;
+  padding: 2rem;
+  position: absolute;
+  top: 100%; 
+  left: 0;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 100;
+
+  transform: translateY(-10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --- CREATIVE UPDATE: Staggered animation and button styles for menu items --- */
+.mobile-menu a, .mobile-menu .nav-button {
+  /* Common styles for all menu items */
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none; /* Remove underline from links */
+
+  /* Animation properties */
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Specific styles for links to look like buttons */
+.mobile-menu a {
+  background-color: #f0f2f5; /* A light, clean grey */
+  color: var(--text-dark);
+}
+
+/* Hover effect for the links */
+.mobile-menu a:hover {
+  background-color: var(--primary-green);
+  color: white;
+}
+
+.mobile-menu.open a, .mobile-menu.open .nav-button {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Add a delay to each item to create the cascade effect */
+.mobile-menu.open a:nth-child(1), .mobile-menu.open button:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.open a:nth-child(2), .mobile-menu.open button:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu.open a:nth-child(3), .mobile-menu.open button:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu.open a:nth-child(4), .mobile-menu.open button:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu.open a:nth-child(5), .mobile-menu.open button:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu.open a:nth-child(6), .mobile-menu.open button:nth-child(6) { transition-delay: 0.35s; }
+
+
+@media (max-width: 768px) {
+  .nav-links.desktop {
+    display: none;
+  }
+
+  .hamburger-icon {
+    display: flex;
+  }
+
+  .mobile-menu .nav-button {
+    width: 100%;
+  }
+}
+

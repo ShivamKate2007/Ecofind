@@ -1,0 +1,7 @@
+# .gitignore file content
+
+# Dependencies folder
+node_modules/
+
+# Environment variables file (contains secrets)
+.env
